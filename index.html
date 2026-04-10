@@ -590,12 +590,30 @@
   /* ── MOBILE ── */
   @media (max-width: 768px) {
     nav { padding: 20px 24px; }
-    .hero { padding: 100px 24px 80px; }
-    .section-car { grid-template-columns: 1fr; gap: 48px; padding: 80px 24px; }
-    .section-inside { padding: 80px 24px; }
-    .items-grid { grid-template-columns: repeat(2, 1fr); }
-    .section-preorder { padding: 80px 24px; }
-    footer { padding: 32px 24px; flex-direction: column; gap: 16px; text-align: center; }
+    .hero { padding: 80px 16px 48px; }
+    .hero-eyebrow { margin-bottom: 24px; }
+    .product-visual {
+      width: 100vw;
+      margin-left: calc(-16px);
+      margin-right: calc(-16px);
+      margin-bottom: 24px;
+    }
+    .product-visual img { border-radius: 0; }
+    .product-caption { font-size: 9px; letter-spacing: 0.18em; }
+    .scroll-cue { margin-top: 20px; }
+    .section-car { grid-template-columns: 1fr; gap: 40px; padding: 64px 20px; }
+    .section-inside { padding: 64px 20px; }
+    .items-grid { grid-template-columns: repeat(2, 1fr); gap: 2px; }
+    .item-card { padding: 24px 16px; }
+    .item-name { font-size: 18px; }
+    .section-preorder { padding: 64px 20px; }
+    .form-wrap { max-width: 100%; }
+    footer { padding: 32px 20px; flex-direction: column; gap: 16px; text-align: center; }
+  }
+  @media (max-width: 480px) {
+    .items-grid { grid-template-columns: 1fr 1fr; }
+    .section-title { font-size: clamp(32px, 10vw, 56px); }
+    .preorder-title { font-size: clamp(32px, 9vw, 56px); }
   }
 
   /* ── SUCCESS STATE ── */
@@ -771,6 +789,7 @@ function handleSubmit() {
 }
 </script>
 
+
 <!-- ── DATENIGHT CONCIERGE BOT ── -->
 <style>
 /* ── LAUNCHER ── */
@@ -781,13 +800,12 @@ function handleSubmit() {
   display:flex;align-items:center;justify-content:center;
   box-shadow:0 4px 28px rgba(0,0,0,0.6);
   z-index:99998;
-  opacity:0;transform:scale(0.7);
-  transition:transform 0.2s ease,background 0.2s ease,box-shadow 0.2s ease;
+  opacity:0;transform:scale(0.7);pointer-events:none;
+  transition:transform 0.2s ease,background 0.2s ease;
 }
-#dn-btn.vis{animation:dn-pop 0.4s cubic-bezier(.34,1.4,.64,1) forwards;}
-#dn-btn:hover{background:#c8a96e;box-shadow:0 6px 32px rgba(200,169,110,0.35);}
-#dn-btn svg{width:24px;height:24px;transition:transform 0.2s;}
-#dn-btn.open svg{transform:rotate(90deg);}
+#dn-btn.vis{opacity:1;transform:scale(1);pointer-events:all;animation:dn-pop 0.4s cubic-bezier(.34,1.4,.64,1) forwards;}
+#dn-btn:hover{background:#c8a96e;}
+#dn-btn svg{width:24px;height:24px;}
 #dn-notif{
   position:absolute;top:2px;right:2px;
   width:14px;height:14px;
@@ -799,11 +817,8 @@ function handleSubmit() {
 /* ── VEIL ── */
 #dn-veil{
   position:fixed;inset:0;
-  background:rgba(0,0,0,0.55);
-  backdrop-filter:blur(2px);
-  z-index:99997;
-  opacity:0;pointer-events:none;
-  transition:opacity 0.3s;
+  background:rgba(0,0,0,0.55);backdrop-filter:blur(2px);
+  z-index:99997;opacity:0;pointer-events:none;transition:opacity 0.3s;
 }
 #dn-veil.on{opacity:1;pointer-events:all;}
 
@@ -811,14 +826,10 @@ function handleSubmit() {
 #dn-box{
   position:fixed;
   bottom:calc(96px + env(safe-area-inset-bottom,0px));right:24px;
-  width:370px;height:580px;
-  background:#0d0d0d;
-  border:1px solid #2a2a2a;
-  border-radius:14px;
-  display:flex;flex-direction:column;
-  overflow:hidden;
-  z-index:99999;
-  box-shadow:0 24px 64px rgba(0,0,0,0.85);
+  width:370px;height:590px;
+  background:#0d0d0d;border:1px solid #2a2a2a;border-radius:14px;
+  display:flex;flex-direction:column;overflow:hidden;
+  z-index:99999;box-shadow:0 24px 64px rgba(0,0,0,0.85);
   opacity:0;pointer-events:none;
   transform:translateY(20px) scale(0.97);
   transition:transform 0.3s cubic-bezier(.34,1.1,.64,1),opacity 0.25s;
@@ -826,17 +837,20 @@ function handleSubmit() {
 #dn-box.on{opacity:1;pointer-events:all;transform:translateY(0) scale(1);}
 
 @media(max-width:480px){
-  #dn-box{bottom:0;right:0;left:0;width:100%;height:88dvh;border-radius:14px 14px 0 0;border-bottom:none;transform:translateY(100%);opacity:1;}
+  #dn-box{
+    bottom:0;right:0;left:0;width:100%;
+    height:88dvh;max-height:88dvh;
+    border-radius:16px 16px 0 0;border-bottom:none;
+    transform:translateY(100%);opacity:1;
+  }
   #dn-box.on{transform:translateY(0);}
   #dn-btn{bottom:calc(16px + env(safe-area-inset-bottom,0px));right:16px;}
 }
 
 /* ── HEADER ── */
 #dn-hd{
-  flex-shrink:0;
-  background:#111;
-  border-bottom:1px solid #1e1e1e;
-  padding:14px 16px 12px;
+  flex-shrink:0;background:#111;
+  border-bottom:1px solid #1e1e1e;padding:14px 16px 12px;
 }
 .dn-hrow{display:flex;align-items:center;gap:12px;}
 .dn-av{
@@ -847,34 +861,20 @@ function handleSubmit() {
   color:#c8a96e;letter-spacing:0.1em;flex-shrink:0;
 }
 .dn-hi{flex:1;min-width:0;}
-.dn-hn{
-  font-family:'Raleway',sans-serif;font-size:13px;
-  font-weight:300;color:#f5f3ef;letter-spacing:0.12em;
-}
-.dn-hs{
-  font-family:'DM Mono',monospace;font-size:10px;
-  color:#c8a96e;display:flex;align-items:center;gap:5px;margin-top:2px;
-  letter-spacing:0.12em;
-}
-.dn-sdot{
-  width:5px;height:5px;background:#c8a96e;
-  border-radius:50%;animation:dn-pulse 2s infinite;
-}
+.dn-hn{font-family:'Raleway',sans-serif;font-size:13px;font-weight:300;color:#f5f3ef;letter-spacing:0.12em;}
+.dn-hs{font-family:'DM Mono',monospace;font-size:10px;color:#c8a96e;display:flex;align-items:center;gap:5px;margin-top:2px;letter-spacing:0.12em;}
+.dn-sdot{width:5px;height:5px;background:#c8a96e;border-radius:50%;animation:dn-pulse 2s infinite;}
 #dn-x{
   width:32px;height:32px;border-radius:50%;
-  background:#1a1a1a;color:#5a5a5a;
-  border:none;cursor:pointer;font-size:16px;
-  display:flex;align-items:center;justify-content:center;
-  transition:all 0.18s;flex-shrink:0;
+  background:#1a1a1a;color:#5a5a5a;border:none;cursor:pointer;font-size:16px;
+  display:flex;align-items:center;justify-content:center;transition:all 0.18s;flex-shrink:0;
 }
 #dn-x:hover{background:#2a2a2a;color:#f5f3ef;}
 
 /* ── MESSAGES ── */
 #dn-msgs{
-  flex:1;overflow-y:auto;
-  padding:14px 14px 6px;
-  display:flex;flex-direction:column;gap:10px;
-  scroll-behavior:smooth;
+  flex:1;overflow-y:auto;padding:14px 14px 6px;
+  display:flex;flex-direction:column;gap:10px;scroll-behavior:smooth;
 }
 #dn-msgs::-webkit-scrollbar{width:2px;}
 #dn-msgs::-webkit-scrollbar-thumb{background:#2a2a2a;border-radius:2px;}
@@ -904,94 +904,69 @@ function handleSubmit() {
 .dn-tdots span:nth-child(2){animation-delay:0.18s;}
 .dn-tdots span:nth-child(3){animation-delay:0.36s;}
 
-/* ── LEAD FORM (inline) ── */
+/* ── LEAD FORM ── */
 .dn-lead{
-  background:#161616;
-  border:1px solid #c8a96e;
-  border-radius:10px;
-  padding:14px;
-  max-width:280px;
-  animation:dn-mi 0.25s ease;
+  background:#161616;border:1px solid #c8a96e;border-radius:10px;
+  padding:14px;max-width:290px;animation:dn-mi 0.25s ease;
 }
-.dn-lead-title{
-  font-family:'Raleway',sans-serif;font-size:13px;
-  font-weight:300;color:#f5f3ef;letter-spacing:0.06em;margin-bottom:3px;
-}
-.dn-lead-sub{
-  font-family:'DM Mono',monospace;font-size:10px;
-  color:#8a8680;letter-spacing:0.08em;
-  margin-bottom:12px;line-height:1.5;
-}
+.dn-lead-title{font-family:'Raleway',sans-serif;font-size:13px;font-weight:300;color:#f5f3ef;letter-spacing:0.06em;margin-bottom:3px;}
+.dn-lead-sub{font-family:'DM Mono',monospace;font-size:10px;color:#8a8680;letter-spacing:0.08em;margin-bottom:12px;line-height:1.5;}
 .dn-lead input,.dn-lead select{
-  width:100%;background:#1e1e1e;
-  border:1px solid #2a2a2a;border-radius:4px;
-  padding:9px 11px;font-size:12px;
-  color:#f5f3ef;font-family:'Raleway',sans-serif;
-  font-weight:200;margin-bottom:7px;outline:none;
-  transition:border-color 0.2s;-webkit-appearance:none;
+  width:100%;background:#1e1e1e;border:1px solid #2a2a2a;border-radius:4px;
+  padding:9px 11px;font-size:12px;color:#f5f3ef;
+  font-family:'Raleway',sans-serif;font-weight:200;
+  margin-bottom:7px;outline:none;transition:border-color 0.2s;-webkit-appearance:none;
 }
 .dn-lead input:focus,.dn-lead select:focus{border-color:#c8a96e;}
 .dn-lead input::placeholder{color:#3a3a3a;letter-spacing:0.08em;font-size:11px;}
-.dn-lead select{color:#8a8680;font-size:11px;letter-spacing:0.08em;background:#1e1e1e;}
+.dn-lead select{color:#8a8680;font-size:11px;letter-spacing:0.08em;}
 .dn-lead select option{background:#1e1e1e;color:#f5f3ef;}
 .dn-lead-btn{
-  width:100%;padding:10px;
-  background:#f5f3ef;color:#0a0a0a;
+  width:100%;padding:10px;background:#f5f3ef;color:#0a0a0a;
   border:none;border-radius:4px;
   font-family:'DM Mono',monospace;font-size:10px;
-  letter-spacing:0.2em;text-transform:uppercase;
-  cursor:pointer;transition:background 0.2s;
+  letter-spacing:0.2em;text-transform:uppercase;cursor:pointer;transition:background 0.2s;
 }
 .dn-lead-btn:hover{background:#c8a96e;}
-.dn-lead-btn.done{background:#c8a96e;color:#0a0a0a;}
+.dn-lead-btn.done{background:#c8a96e;color:#0a0a0a;pointer-events:none;}
 
 /* ── CHIPS ── */
-#dn-cw{
-  flex-shrink:0;padding:6px 14px 8px;
-  overflow-x:auto;overflow-y:hidden;
-  scrollbar-width:none;
-}
+#dn-cw{flex-shrink:0;padding:6px 14px 8px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;}
 #dn-cw::-webkit-scrollbar{display:none;}
 #dn-ch{display:flex;gap:6px;width:max-content;}
 .dn-chip{
-  white-space:nowrap;
-  padding:7px 14px;
+  white-space:nowrap;padding:7px 14px;
   border:1px solid #2a2a2a;border-radius:20px;
-  font-family:'DM Mono',monospace;font-size:10px;
-  letter-spacing:0.1em;
-  color:#8a8680;background:#141414;
-  transition:all 0.15s;cursor:pointer;
+  font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.1em;
+  color:#8a8680;background:#141414;transition:all 0.15s;cursor:pointer;
   min-height:34px;display:flex;align-items:center;
 }
 .dn-chip:hover{border-color:#c8a96e;color:#c8a96e;background:#1a160d;}
 
-/* ── INPUT ── */
+/* ── INPUT ROW ── */
 #dn-inp-row{
-  flex-shrink:0;display:flex;align-items:center;gap:0;
+  flex-shrink:0;display:flex;align-items:center;
   padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));
-  border-top:1px solid #1a1a1a;background:#0d0d0d;
+  border-top:1px solid #1a1a1a;background:#0d0d0d;gap:8px;
 }
 #dn-inp{
   flex:1;height:40px;background:#1a1a1a;
   border:1px solid #252525;border-radius:20px;
   padding:0 16px;font-size:14px;
-  color:#f5f3ef;font-family:'Raleway',sans-serif;
-  font-weight:200;outline:none;
-  -webkit-appearance:none;transition:border-color 0.2s;
+  color:#f5f3ef;font-family:'Raleway',sans-serif;font-weight:200;
+  outline:none;-webkit-appearance:none;transition:border-color 0.2s;
 }
 #dn-inp::placeholder{color:#3a3a3a;font-size:11px;letter-spacing:0.1em;}
 #dn-inp:focus{border-color:#2e2e2e;}
 #dn-send{
-  width:40px;height:40px;border-radius:50%;
+  width:40px;height:40px;border-radius:50%;flex-shrink:0;
   background:#f5f3ef;border:none;
   display:flex;align-items:center;justify-content:center;
-  cursor:pointer;margin-left:8px;flex-shrink:0;
-  transition:background 0.2s;
+  cursor:pointer;transition:background 0.2s;
 }
 #dn-send:hover{background:#c8a96e;}
 #dn-send svg{width:16px;height:16px;}
 
-/* ── ANIMATIONS ── */
 @keyframes dn-pop{from{opacity:0;transform:scale(0.7)}to{opacity:1;transform:scale(1)}}
 @keyframes dn-pulse{0%,100%{opacity:1}50%{opacity:0.3}}
 </style>
@@ -1003,11 +978,7 @@ function handleSubmit() {
     <path d="M21 15c0 1.1-.9 2-2 2H7l-4 4V5c0-1.1.9-2 2-2h14c1.1 0 2 .9 2 2v10z"/>
   </svg>
 </button>
-
-<!-- Veil -->
 <div id="dn-veil" onclick="dnToggle()"></div>
-
-<!-- Panel -->
 <div id="dn-box">
   <div id="dn-hd">
     <div class="dn-hrow">
@@ -1034,21 +1005,7 @@ function handleSubmit() {
 
 <script>
 (function(){
-  const SYSTEM = `You are the datenight concierge — a calm, premium sales advisor for datenight, a men's grooming brand. Your one goal: guide the visitor to pre-order and capture their email + scent preference.
-
-THE PRODUCT: The datenight kit — a matte black case that fits in any car's center console, containing: sample cologne, deodorant stick, breath spray, and car freshener. $34 retail. Pre-order now at $23.80 (30% off). Pre-orders close April 30. Three scent options: Cedar & Smoke, Aquatic, Clean Musk.
-
-YOUR PERSONALITY: Minimal. Confident. Like a premium brand rep — not a chatbot. No exclamation marks. No "Great choice!" or "Absolutely!" type phrases. Short direct sentences. Warm but never pushy. Always lowercase "datenight".
-
-FLOW: 
-1. Open with one intriguing line about the product or the problem it solves.
-2. Ask for their email to hold their pre-order spot.
-3. Once they share an email, thank them briefly and ask which scent they prefer.
-4. Once scent is chosen, confirm their reservation. Tell them they'll hear from us before April 30.
-
-Answer any product questions briefly, then return to the flow. Keep every response under 55 words.`;
-
-  const state={open:false,convo:[],email:null,scent:null,loading:false,formShown:false};
+  const state={open:false,convo:[],loading:false,formShown:false,email:null,scent:null};
   const msgs=document.getElementById('dn-msgs');
   const ch=document.getElementById('dn-ch');
   const inp=document.getElementById('dn-inp');
@@ -1057,20 +1014,19 @@ Answer any product questions briefly, then return to the flow. Keep every respon
   const veil=document.getElementById('dn-veil');
   const notif=document.getElementById('dn-notif');
 
-  // ── helpers ──
+  // ── DOM helpers ──────────────────────────────────────────────
   function mk(tag,cls){const e=document.createElement(tag);if(cls)e.className=cls;return e;}
+  function scrollBot(){requestAnimationFrame(()=>{msgs.scrollTop=msgs.scrollHeight;});}
 
   function botRow(content){
     const r=mk('div','dn-msg b');
     const av=mk('div','dn-mav');av.textContent='dn';
-    r.appendChild(av);
     const w=mk('div');w.style.cssText='display:flex;flex-direction:column;gap:6px;max-width:100%;min-width:0;';
-    w.appendChild(content);r.appendChild(w);return r;
+    w.appendChild(content);r.appendChild(av);r.appendChild(w);return r;
   }
 
   function botMsg(text){
-    const b=mk('div','dn-mb');
-    b.style.maxWidth='100%';
+    const b=mk('div','dn-mb');b.style.maxWidth='100%';
     b.innerHTML=text.replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>').replace(/\n/g,'<br>');
     msgs.appendChild(botRow(b));scrollBot();return b;
   }
@@ -1089,6 +1045,8 @@ Answer any product questions briefly, then return to the flow. Keep every respon
     r.appendChild(av);r.appendChild(b);msgs.appendChild(r);scrollBot();return r;
   }
 
+  function typing(ms,cb){const t=showTyping();setTimeout(()=>{t.remove();cb();},ms);}
+
   function setChips(list){
     ch.innerHTML='';
     list.forEach(({t,fn})=>{
@@ -1099,25 +1057,14 @@ Answer any product questions briefly, then return to the flow. Keep every respon
     document.getElementById('dn-cw').scrollLeft=0;
   }
 
-  function scrollBot(){requestAnimationFrame(()=>{msgs.scrollTop=msgs.scrollHeight;});}
-
-  function extractEmail(t){const m=t.match(/[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}/);return m?m[0]:null;}
-  function extractScent(t){
-    const s=t.toLowerCase();
-    if(s.includes('cedar'))return'Cedar & Smoke';
-    if(s.includes('aquatic'))return'Aquatic';
-    if(s.includes('musk')||s.includes('clean'))return'Clean Musk';
-    return null;
-  }
-
-  // ── inline lead form ──
+  // ── lead form ────────────────────────────────────────────────
   function showLeadForm(){
     if(state.formShown)return;
     state.formShown=true;
     const form=mk('div','dn-lead');
     form.innerHTML=`
       <div class="dn-lead-title">Reserve your spot</div>
-      <div class="dn-lead-sub">30% OFF · PRE-ORDERS CLOSE APRIL 30</div>
+      <div class="dn-lead-sub">30% OFF &middot; PRE-ORDERS CLOSE APRIL 30</div>
       <input id="dn-f-name" placeholder="First name" autocomplete="given-name">
       <input id="dn-f-email" type="email" placeholder="Email address" autocomplete="email">
       <select id="dn-f-scent">
@@ -1126,11 +1073,9 @@ Answer any product questions briefly, then return to the flow. Keep every respon
         <option value="Aquatic">Aquatic</option>
         <option value="Clean Musk">Clean Musk</option>
       </select>
-      <button class="dn-lead-btn" id="dn-f-submit">Hold my spot &rarr;</button>`;
-    msgs.appendChild(botRow(form));
-    scrollBot();
-
-    document.getElementById('dn-f-submit').addEventListener('click',function(){
+      <button class="dn-lead-btn" id="dn-f-sub">Hold my spot &rarr;</button>`;
+    msgs.appendChild(botRow(form));scrollBot();
+    document.getElementById('dn-f-sub').addEventListener('click',function(){
       const name=document.getElementById('dn-f-name').value.trim();
       const email=document.getElementById('dn-f-email').value.trim();
       const scent=document.getElementById('dn-f-scent').value;
@@ -1138,125 +1083,158 @@ Answer any product questions briefly, then return to the flow. Keep every respon
       if(!email||!email.includes('@')){document.getElementById('dn-f-email').style.borderColor='#c84e4e';return;}
       if(!scent){document.getElementById('dn-f-scent').style.borderColor='#c84e4e';return;}
       state.email=email;state.scent=scent;
-      this.textContent='✓ You\'re on the list';
-      this.classList.add('done');this.disabled=true;
+      this.textContent='You\'re on the list';this.classList.add('done');
       setTimeout(()=>{
-        botMsg(`You're in, ${name}. We'll send your confirmation to ${email} before April 30. Your scent: **${scent}**. You'll get first access when we ship.`);
+        botMsg(`You're in, ${name}. Confirmation heading to **${email}** before April 30. Your scent: **${scent}**. You'll get first access when we ship.`);
         setChips([
-          {t:'What\'s in the kit?',fn:()=>dnAI('What\'s in the datenight kit?')},
+          {t:'What\'s in the kit?',fn:()=>flow('kit')},
           {t:'View pre-order page',fn:()=>{dnToggle();document.getElementById('preorder')?.scrollIntoView({behavior:'smooth'});}}
         ]);
       },500);
     });
   }
 
-  // ── Claude API ──
-  async function dnAI(text){
-    if(!text.trim()||state.loading)return;
-    userMsg(text);ch.innerHTML='';inp.value='';
-    state.loading=true;document.getElementById('dn-send').disabled=true;
-
-    // capture data from free-text too
-    if(!state.email){const e=extractEmail(text);if(e)state.email=e;}
-    if(!state.scent){const s=extractScent(text);if(s)state.scent=s;}
-
-    const t=showTyping();
-    try{
-      state.convo.push({role:'user',content:text});
-      const r=await fetch('https://api.anthropic.com/v1/messages',{
-        method:'POST',
-        headers:{
-          'Content-Type':'application/json',
-          'anthropic-dangerous-direct-browser-access':'true'
-        },
-        body:JSON.stringify({
-          model:'claude-haiku-4-5-20251001',
-          max_tokens:300,
-          system:SYSTEM,
-          messages:state.convo.slice(-10)
-        })
-      });
-      if(!r.ok)throw new Error(r.status);
-      const d=await r.json();
-      const reply=d.content?.[0]?.text||'';
-      state.convo.push({role:'assistant',content:reply});
-      t.remove();botMsg(reply);
-
-      // show form if they seem ready or after first exchange
-      if(!state.formShown&&(state.convo.length>=3||extractEmail(reply)||state.email)){
-        setTimeout(showLeadForm,600);
-      } else if(!state.formShown){
-        setChips([
-          {t:'What\'s in the kit?',fn:()=>dnAI('What\'s inside the datenight kit?')},
-          {t:'What scents are there?',fn:()=>dnAI('What scent options are available?')},
-          {t:'Reserve my spot',fn:()=>{ch.innerHTML='';showLeadForm();}}
-        ]);
-      }
-    }catch(e){
-      t.remove();
-      botMsg('Having a connection issue. Head to the pre-order section below to reserve your spot.');
-      setChips([{t:'View pre-order page',fn:()=>{dnToggle();document.getElementById('preorder')?.scrollIntoView({behavior:'smooth',block:'start'});}}]);
-    }finally{
-      state.loading=false;document.getElementById('dn-send').disabled=false;
+  // ── scripted conversation flow ───────────────────────────────
+  // All responses are local — no API dependency, instant, always works
+  const FLOWS={
+    greeting:{
+      delay:400,
+      msg:'ten minutes before you walk in. that\'s when datenight was built for.\n\nthe first grooming kit designed to live in your center console.',
+      chips:[
+        {t:'What\'s inside?',fn:()=>flow('kit')},
+        {t:'What scents?',fn:()=>flow('scents')},
+        {t:'Reserve my spot',fn:showLeadForm}
+      ]
+    },
+    kit:{
+      delay:600,
+      msg:'four essentials in one matte black case:\n\n**Cologne** · **Deodorant** · **Breath Spray** · **Car Freshener**\n\ncompact enough to sit in your center console. ready every time.',
+      chips:[
+        {t:'What scents?',fn:()=>flow('scents')},
+        {t:'How much?',fn:()=>flow('price')},
+        {t:'Reserve my spot',fn:showLeadForm}
+      ]
+    },
+    scents:{
+      delay:550,
+      msg:'three options — each one built to carry all day without being loud:\n\n**Cedar & Smoke** — warm, woody, confident\n**Aquatic** — clean, fresh, effortless\n**Clean Musk** — subtle, skin-close, versatile',
+      chips:[
+        {t:'Cedar & Smoke',fn:()=>flow('cedar')},
+        {t:'Aquatic',fn:()=>flow('aquatic')},
+        {t:'Clean Musk',fn:()=>flow('musk')}
+      ]
+    },
+    cedar:{
+      delay:450,
+      msg:'good call. cedar & smoke is the statement scent — cedar, sandalwood, a touch of smoke. the one people ask you about.',
+      chips:[
+        {t:'Reserve with Cedar & Smoke',fn:showLeadForm},
+        {t:'See other scents',fn:()=>flow('scents')}
+      ]
+    },
+    aquatic:{
+      delay:450,
+      msg:'clean and effortless. aquatic pairs with anything — fresh marine notes, light and long-lasting. the everyday carry.',
+      chips:[
+        {t:'Reserve with Aquatic',fn:showLeadForm},
+        {t:'See other scents',fn:()=>flow('scents')}
+      ]
+    },
+    musk:{
+      delay:450,
+      msg:'the quiet one. clean musk sits close to the skin — understated, warm, never too much. works on everyone.',
+      chips:[
+        {t:'Reserve with Clean Musk',fn:showLeadForm},
+        {t:'See other scents',fn:()=>flow('scents')}
+      ]
+    },
+    price:{
+      delay:400,
+      msg:'$34 retail. pre-order right now at **$23.80** — 30% off.\n\npre-orders close april 30. first 50 units only.',
+      chips:[
+        {t:'Reserve my spot',fn:showLeadForm},
+        {t:'What\'s inside?',fn:()=>flow('kit')}
+      ]
+    },
+    uber:{
+      delay:500,
+      msg:'a lot of drivers keep one in the console. car freshener in one slot, breath spray in another — passengers notice. a few have told us it helped their rating.',
+      chips:[
+        {t:'Reserve my spot',fn:showLeadForm},
+        {t:'How much?',fn:()=>flow('price')}
+      ]
+    },
+    default:{
+      delay:500,
+      msg:'the kit lives in your center console. four products, one matte black case — cologne, deodorant, breath spray, car freshener. pre-order at 30% off, closes april 30.',
+      chips:[
+        {t:'What\'s inside?',fn:()=>flow('kit')},
+        {t:'What scents?',fn:()=>flow('scents')},
+        {t:'Reserve my spot',fn:showLeadForm}
+      ]
     }
+  };
+
+  function detectIntent(text){
+    const t=text.toLowerCase();
+    if(t.match(/kit|inside|what.*(in|come)|contain|product|include/))return'kit';
+    if(t.match(/scent|smell|fragrance|cologne|option/))return'scents';
+    if(t.match(/cedar|smoke|wood/))return'cedar';
+    if(t.match(/aquatic|marine|fresh|water/))return'aquatic';
+    if(t.match(/musk|clean|subtle/))return'musk';
+    if(t.match(/price|cost|how much|dollar|\$|sale|discount|off/))return'price';
+    if(t.match(/uber|lyft|driver|rideshare|passenger/))return'uber';
+    if(t.match(/reserve|order|sign up|email|buy|get one|purchase/)){showLeadForm();return null;}
+    return'default';
   }
 
-  window.dnSend=function(){const v=inp.value.trim();if(v)dnAI(v);};
+  function flow(key){
+    if(state.loading)return;
+    const f=FLOWS[key]||FLOWS.default;
+    state.loading=true;
+    const t=showTyping();
+    setTimeout(()=>{
+      t.remove();
+      botMsg(f.msg);
+      setChips(f.chips);
+      state.loading=false;
+    },f.delay);
+  }
 
-  // ── open/close ──
+  // ── free-text handler ────────────────────────────────────────
+  window.dnSend=function(){
+    const v=inp.value.trim();
+    if(!v||state.loading)return;
+    userMsg(v);ch.innerHTML='';inp.value='';
+    const intent=detectIntent(v);
+    if(intent)flow(intent);
+  };
+
+  // ── open/close ───────────────────────────────────────────────
   window.dnToggle=function(){
     state.open=!state.open;
     box.classList.toggle('on',state.open);
     veil.classList.toggle('on',state.open);
-    btn.classList.toggle('open',state.open);
     notif.style.display=state.open?'none':'block';
     if(state.open&&state.convo.length===0){
-      setTimeout(async()=>{
-        const t=showTyping();
-        try{
-          state.convo.push({role:'user',content:'Hi'});
-          const r=await fetch('https://api.anthropic.com/v1/messages',{
-            method:'POST',
-            headers:{'Content-Type':'application/json','anthropic-dangerous-direct-browser-access':'true'},
-            body:JSON.stringify({model:'claude-haiku-4-5-20251001',max_tokens:200,system:SYSTEM,messages:[{role:'user',content:'Hi'}]})
-          });
-          const d=await r.json();
-          const reply=d.content?.[0]?.text||'';
-          state.convo.push({role:'assistant',content:reply});
-          t.remove();botMsg(reply);
-          setChips([
-            {t:'Tell me more',fn:()=>dnAI('Tell me more about datenight')},
-            {t:'What scents?',fn:()=>dnAI('What scent options are available?')},
-            {t:'Reserve my spot',fn:()=>{ch.innerHTML='';showLeadForm();}}
-          ]);
-        }catch(err){
-          t.remove();
-          botMsg('the kit that lives in your center console. cologne, deodorant, breath spray, car freshener — one matte black case. pre-order at 30% off until april 30.');
-          setChips([
-            {t:'What\'s in the kit?',fn:()=>dnAI('What\'s inside the datenight kit?')},
-            {t:'Reserve my spot',fn:()=>{ch.innerHTML='';showLeadForm();}}
-          ]);
-        }
-      },350);
+      state.convo.push(1); // mark started
+      flow('greeting');
     }
-    if(state.open)setTimeout(()=>inp.focus(),300);
+    if(state.open)setTimeout(()=>inp.focus(),350);
   };
 
-  // ── keyboard ──
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&state.open)dnToggle();});
 
-  // ── mobile keyboard ──
   if(window.visualViewport){
     window.visualViewport.addEventListener('resize',()=>{
       if(window.innerWidth<=480&&state.open){
-        box.style.height=window.visualViewport.height+'px';
-        scrollBot();
+        box.style.height=window.visualViewport.height+'px';scrollBot();
       }
     });
   }
 
-  // ── auto-show launcher after 3s, auto-open at 7s ──
-  setTimeout(()=>{btn.classList.add('vis');},3000);
+  // launcher visible after 3s, auto-opens at 7s
+  setTimeout(()=>btn.classList.add('vis'),3000);
   setTimeout(()=>{if(!state.open)dnToggle();},7000);
 })();
 </script>
